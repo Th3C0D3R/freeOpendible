@@ -3,8 +3,8 @@ from pathlib import Path
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-private_path = Path("signing-private.der")
-public_path = Path("signing-public.der")
+private_path = Path("privkey.der")
+public_path = Path("pubkey.der")
 
 if private_path.exists() or public_path.exists():
     raise SystemExit("A key file already exists. Use a fresh directory.")

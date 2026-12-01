@@ -6,7 +6,7 @@
 
 #### create own public-private-key pair
 ```bash
-python .\createKeyPair.py
+python createKeyPair.py
 ```
 
 #### Modify "name" and "email" in the licensePayload.json if you want:
@@ -26,7 +26,7 @@ python .\createKeyPair.py
 
 #### Create valid license.json file based on the licensePayload.json:
 ```bash 
-python .\sign_lic.py .\privKey.der "licensePayload.json" "data/settings/license.json"
+python sign_lic.py privkey.der "licensePayload.json" "data/settings/license.json"
 ```
 
 #### make a backup of the "openaudible.jar"
@@ -36,7 +36,12 @@ copy openaudible.jar openaudible.backup.jar
 
 #### replace public key with own public key
 ```bash
-python .\injectKey.py openaudible.jar org/openaudible/license/keys/pubkey.der pubkey.der
+python injectKey.py openaudible.jar org/openaudible/license/keys/pubkey.der pubkey.der
+```
+
+#### replace public key with own public key
+```bash
+python removeFilesFromJar.py
 ```
 
 #### create selfsignedCertificate (ONLY ONE-TIME) and give it a passphrase (REMEMBER IT FOR SIGNING)
@@ -46,7 +51,7 @@ keytool -genkeypair -alias selfSignedKey -keyalg EC -groupname secp384r1 -validi
 
 #### signing modified openAudible.jar (ENTER PASSPHRASE WHEN ASKED)
 ```bash
-jarsigner -keystore signing.p12 -sigalg SHA384withRSA -digestalg SHA-384 openaudible.jar selfSignedKey
+jarsigner -keystore signing.p12 -sigalg SHA384withECDSA -digestalg SHA-384 openaudible.jar selfSignedKey
 ``` 
 
 #### run application with the original openaudible.bat
@@ -86,7 +91,7 @@ FOR MP3 CONVERTING YOU NEED TO DO THIS:
 ```
 - rerun the license creation:
 ```bash 
-python .\sign_lic.py .\privKey.der "licensePayload.json" "data/settings/license.json"
+python sign_lic.py privKey.der "licensePayload.json" "data/settings/license.json"
 ```
 - YOU ARE DONE! CONGRATS!! IT SHOULD WORK NOW!
 <br>
