@@ -9,7 +9,7 @@
 python .\createKeyPair.py
 ```
 
-#### Modify "name" and "email" the licensePayload.json if you want:
+#### Modify "name" and "email" in the licensePayload.json if you want:
 ```json 
 {
   "license": "1234-5678-9ABC",  //<- ignore that, it will be replaced in the next step!
